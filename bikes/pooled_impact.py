@@ -153,7 +153,7 @@ class PooledImpactModel:
         data_as_draws = np.tile(sr[np.newaxis, np.newaxis, :], tile_shape)
         ids = self.cases.loc[self.cases.is_train, 'id'].to_numpy().squeeze()
         fake_draws_dataset = xr.Dataset(dict(
-            rides_diff=(('chain','draw','obs_id'), data_as_draws),
+            [(self.target_variable,(('chain','draw','obs_id'), data_as_draws))],
             ),
             coords=dict(
                 chain=('chain', [0]),
