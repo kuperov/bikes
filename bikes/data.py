@@ -148,6 +148,8 @@ def export_data_to_google_sheets(data: Dict[str, pd.DataFrame], spreadsheet_url:
 
     spreadsheet = gc.open_by_url(spreadsheet_url)
     for name, data in data.items():
+        frame = data.copy()
+        frame.reset_index(inplace=True)
         sheet_name = f"{worksheet_prefix}{name}"
         try:
             worksheet = spreadsheet.worksheet(sheet_name)
