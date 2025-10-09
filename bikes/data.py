@@ -1,3 +1,4 @@
+from typing import Dict
 import pandas as pd
 import numpy as np
 import pickle
@@ -133,3 +134,26 @@ def load_data():
         repair_codes = pickle.load(f)
     cases['is_train'] = cases['survey_1_rides'].notna()
     return {'data': data, 'cases': cases, 'repair_codes': repair_codes}
+
+
+def export_data_to_google_sheets(data: Dict[str, pd.DataFrame], spreadsheet_url: str, worksheet_prefix: str):
+    from google.colab import auth
+    from google.auth import default
+    import gspread
+    from gspread_dataframe import set_with_dataframe
+
+    auth.authenticate_user()
+    creds, _ = default()
+    gc = gspread.authorize(creds)
+
+    spreadsheet = gc.open_by_url(spreadsheet_url)
+    for name, data in data.items():
+        sheet_name = f"{worksheet_prefix}{name}"
+        try:
+            worksheet = spreadsheet.worksheet(sheet_name)
+        except gspread.WorksheetNotFound:
+            worksheet = spreadsheet.add_worksheet(title=sheet_name, rows=len(data)+1, cols=data.shape[1])
+
+        set_with_dataframe(worksheet, data)
+        print(f"Wrote {len(data)} rows to {sheet_name}")
+    print("Done.")
