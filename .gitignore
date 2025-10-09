@@ -1,0 +1,13 @@
+database.xlsx
+database_processed.xlsx
+.~*
+*.xlsx
+.env*
+drcrankys.duckdb
+__pycache__/
+drcrankys.duckdb.wal
+view_cases.csv
+*.pkl
+POA_2021_AUST_GDA2020_SHP.zip
+data
+.nonpublic-readme.md
