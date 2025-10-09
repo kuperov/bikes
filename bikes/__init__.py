@@ -10,11 +10,12 @@ __author__ = "Bike Charity Analysis Team"
 
 # Import main classes for easy access
 from .data import get_google_sheets_data, save_data, load_data
-from .partial import PartialPooledModel, PartialPooledPoissonModel
+from .partial import PartialPooledModel
+from .poisson import PartialPooledPoissonModel
 from .pooled import PooledModel, PooledPoissonModel, PooledGaussianModel
-from .partial_gaussian import PartialPooledGaussianModel
+from .partial_gaussian import PartialPooledGaussianModel, PartialPooledGaussianImpactModel
 from .poisson_partial import PartialPooledPoissonModel as PoissonPartialModel
-from .pooled_impact import PooledImpactModel, PooledGaussianImpactModel
+from .pooled_impact import PooledImpactModel
 
 __all__ = [
     # Data functions
@@ -24,11 +25,12 @@ __all__ = [
     # Model classes
     "PartialPooledModel",
     "PartialPooledPoissonModel",
+    "PartialPooledGaussianImpactModel",
     "PartialPooledGaussianModel",
     "PoissonPartialModel",
     "PooledModel",
     "PooledPoissonModel", 
     "PooledGaussianModel",
     "PooledImpactModel",
-    "PooledGaussianImpactModel",
+    "PooledImpactGaussianModel",
 ]
