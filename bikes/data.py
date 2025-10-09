@@ -156,6 +156,6 @@ def export_data_to_google_sheets(data: Dict[str, pd.DataFrame], spreadsheet_url:
         except gspread.WorksheetNotFound:
             worksheet = spreadsheet.add_worksheet(title=sheet_name, rows=len(data)+1, cols=data.shape[1])
 
-        set_with_dataframe(worksheet, data)
+        set_with_dataframe(worksheet, frame)
         print(f"Wrote {len(data)} rows to {sheet_name}")
     print("Done.")

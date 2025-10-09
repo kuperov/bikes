@@ -1,6 +1,6 @@
 [project]
 name = "bikes"
-version = "0.1.2"
+version = "0.1.3"
 description = "Impact analysis for a bike charity"
 readme = "README.md"
 requires-python = ">=3.10"
