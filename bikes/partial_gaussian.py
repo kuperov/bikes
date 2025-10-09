@@ -3,7 +3,7 @@ import pymc as pm
 import pytensor.tensor as pt
 from scipy.stats import norm
 import xarray as xr
-from partial import PartialPooledModel
+from .partial import PartialPooledModel
 
 
 # --- 1. Custom Random Number Generator (for the `random` parameter) ---

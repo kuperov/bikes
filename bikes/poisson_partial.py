@@ -4,7 +4,7 @@ import numpy as np
 import pymc as pm
 from scipy.special import logsumexp
 from scipy.stats import poisson
-from partial import PartialPooledModel
+from .partial import PartialPooledModel
 
 
 class PartialPooledPoissonModel(PartialPooledModel):
